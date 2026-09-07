@@ -1,16 +1,16 @@
 # Binary Breast Tumor Image Classification
 
-A PyTorch project comparing a custom convolutional neural network with a pretrained ResNeXt-50 model for classifying breast tumor images as benign or malignant.
-This project was created for educational and research purposes and is not intended for clinical use.
+A PyTorch project comparing a custom convolutional neural network with a pretrained ResNeXt-50 model for classifying breast tumor images as benign or malignant. This project was created for educational and research purposes and is not intended for clinical use.
 
-Developed in Google Colab using PyTorch and an NVIDIA A100 GPU. The notebooks install `torchmetrics` directly.
-Other dependencies may need to be pip installed if not already: numpy, matplotlib, Pillow, tqdm, scikit-learn, torch, torchvision.
+Developed in Google Colab using PyTorch and an NVIDIA A100 GPU. 
 
-**Breast Cancer Multispectral Image Dataset**: [Link to Dataset](https://www.kaggle.com/datasets/programmer3/breast-cancer-multispectral-image-dataset)
+Results are not reproducible due to dataset becoming unavailable.
+
+**Breast Cancer Multispectral Image Dataset**: The dataset was removed by its creator and is no longer available on Kaggle.
 
 **Final Report**: [Link to Report](https://docs.google.com/document/d/1qbyoqJ2r4uVs0BYRoeMLRv9mYceR3-Bzp6oLKGl4fH4/edit?usp=sharing)
 
-**Presentation Slides**: [Link to Slides](https://docs.google.com/presentation/d/14Z5-3gbHL0PMpIfpeh_W-vtfkQ39ZeFfjLEICDjvL0s/edit?usp=sharing)
+**Presentation Slides**: [Link to Slides](https://drive.google.com/file/d/1NNELuolcAafCA2s8211IZ39cJRpGmz2I/view?usp=sharing)
 
 ## Overview
 
