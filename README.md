@@ -14,7 +14,7 @@ Developed in Google Colab using PyTorch and an NVIDIA T4 GPU.
 
 **Old URL**: https://www.kaggle.com/datasets/programmer3/breast-cancer-multispectral-image-dataset
 
-> The dataset was removed by its creator and is no longer available on Kaggle. The images are not included in this repository.
+> The images are not included in this repository to respect the dataset creator's decision to remove the dataset, and because its redistribution terms could not be confirmed.
 
 The original dataset contains 10,000 balanced breast tumor images:
 
@@ -47,7 +47,8 @@ Custom CNN
  - A fully connected classification head with 25% dropout to reduce overfitting
 
 ResNeXt-50
- - A pretrained ResNeXt-50 model with its pretrained weights frozen. Only a new classification head, with the same structure and 25% dropout as the custom CNN, was trained.
+ - A pretrained ResNeXt-50 model with its pretrained weights frozen
+ - Only a new classification head, with the same structure and 25% dropout as the custom CNN, was trained
 
 ## Training
 
@@ -82,7 +83,13 @@ A fixed random seed (0) is used for the data split and model training. Reruns sh
 
 ## Running the Code
 
-The notebooks are shared with their saved outputs, so the method and results can be reviewed without running them. To run `2_exploration.ipynb` and `3_classification_model.ipynb` on another benign/malignant image dataset, arrange it like this and update the paths if needed:
+The notebooks are shared with their saved outputs, so the method and results can be reviewed without running them. To run them on another benign/malignant image dataset:
+
+1. **Sample locally.** Put the full dataset in `data/benign` and `data/malignant` next to the `code` folder, then run `1_sampling.ipynb` in Jupyter to create `samples/`. Sampling only copies files, so no GPU is needed.
+2. **Upload the sample to Google Drive.** Zip `samples` and upload it to the top level of My Drive, then extract it so the folders are `MyDrive/samples/benign` and `MyDrive/samples/malignant`.
+3. **Run the other notebooks in Google Colab** with a GPU runtime. `3_classification_model.ipynb` copies the sample from Drive to Colab's local disk before training, because reading thousands of small files directly from Drive is slow.
+
+Expected folder structure:
 
 ```
 samples/
@@ -90,7 +97,7 @@ samples/
   malignant/
 ```
 
-Results will differ from those reported here.
+Results will differ from those reported here, since the models will be trained and tested on different images, and the hyperparameters were tuned for this project's sample.
 
 ## Limitations
 
