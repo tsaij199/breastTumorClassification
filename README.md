@@ -2,35 +2,35 @@
 
 A PyTorch project comparing a custom convolutional neural network with a pretrained ResNeXt-50 model for classifying breast tumor images as benign or malignant. This project was created for educational and research purposes and is not intended for clinical use.
 
-Developed in Google Colab using PyTorch and an NVIDIA A100 GPU. 
+**Authors:** Johnny Tsai, Alvin Lee (CS 171, San Jose State University)
 
-Results are not reproducible due to dataset becoming unavailable.
+Developed in Google Colab using PyTorch and an NVIDIA T4 GPU.
 
-**Breast Cancer Multispectral Image Dataset**: The dataset was removed by its creator and is no longer available on Kaggle.
+**Final Report**: https://drive.google.com/file/d/1NmMds0EmEkhKrausCSMFRoCWPyg_JQ8s/view?usp=sharing
 
-**Final Report**: [Link to Report](https://docs.google.com/document/d/1qbyoqJ2r4uVs0BYRoeMLRv9mYceR3-Bzp6oLKGl4fH4/edit?usp=sharing)
+**Presentation Slides**: https://drive.google.com/file/d/1MrfH61t3k5hUzZXvgZ8_YTq2uvd1QSi1/view?usp=sharing
 
-**Presentation Slides**: [Link to Slides](https://drive.google.com/file/d/1NNELuolcAafCA2s8211IZ39cJRpGmz2I/view?usp=sharing)
+## Breast Cancer Multispectral Image Dataset
 
-## Overview
+**Old URL**: https://www.kaggle.com/datasets/programmer3/breast-cancer-multispectral-image-dataset
 
-The project evaluates the tradeoff between a simple CNN designed from scratch and a deeper pretrained model.
+> The dataset was removed by its creator and is no longer available on Kaggle. The images are not included in this repository.
 
 The original dataset contains 10,000 balanced breast tumor images:
 
 - 5,000 benign
 - 5,000 malignant
 
-To reduce training time, 3,000 images were randomly sampled without replacement:
+To reduce training time, 3,000 images were randomly sampled without replacement (`1_sampling.ipynb`, kept for reference):
 
 - 1,500 benign
 - 1,500 malignant
 
-The sample was randomly split into:
+The sample was randomly split, with a fixed seed, into:
 
-- 70% training
-- 15% validation
-- 15% testing
+- 70% training (2,100 images)
+- 15% validation (450 images)
+- 15% testing (450 images)
 
 ## Preprocessing
 
@@ -41,12 +41,13 @@ Images were prepared using a PyTorch pipeline that:
 - Normalized RGB channels using ResNeXt-50-compatible values
 
 ## Models
+
 Custom CNN
  - Four convolutional layers with 3x3 kernel, ReLU activation, 1 pixel border padding, and 2x2 max pooling
  - A fully connected classification head with 25% dropout to reduce overfitting
 
 ResNeXt-50
- - A pretrained ResNeXt-50 model was used with its feature-extraction layers unchanged and a modified classification head.
+ - A pretrained ResNeXt-50 model with its pretrained weights frozen. Only a new classification head, with the same structure and 25% dropout as the custom CNN, was trained.
 
 ## Training
 
@@ -56,29 +57,44 @@ Both models were trained using:
 - Cross-entropy loss
 - Up to 10 epochs
 
-The following hyperparameters were evaluated:
+The following hyperparameters were evaluated in a grid search:
 
 - Batch sizes: 16 and 32
 - Learning rates: 0.1, 0.01, and 0.001
 
-The best configuration for both models used:
+For each model, the configuration and stopping epoch with the lowest validation loss were chosen:
 
-- Batch size: 32
-- Learning rate: 0.001
-- Stopping epoch: 6 for custom model, 5 for ResNeXt-50
+| Model | Batch size | Learning rate | Stopping epoch |
+|---|---:|---:|---:|
+| Custom CNN | 16 | 0.001 | 5 |
+| ResNeXt-50 | 32 | 0.001 | 6 |
 
 ## Results
 
 | Model | Test Accuracy | F1 Score |
 |---|---:|---:|
-| Custom CNN | 90.67% | 90.62% |
-| ResNeXt-50 | 96.00% | 96.17% |
+| Custom CNN | 89.11% | 88.19% |
+| ResNeXt-50 | 97.11% | 97.10% |
 
-ResNeXt-50 achieved the strongest performance, while the simpler custom CNN still exceeded 90% test accuracy.
+ResNeXt-50 achieved the strongest performance, about 8 to 9 percentage points above the simpler custom CNN, which still reached close to 90% test accuracy.
+
+A fixed random seed (0) is used for the data split and model training. Reruns should closely match these results, but may vary slightly due to GPU nondeterminism.
+
+## Running the Code
+
+The notebooks are shared with their saved outputs, so the method and results can be reviewed without running them. To run `2_exploration.ipynb` and `3_classification_model.ipynb` on another benign/malignant image dataset, arrange it like this and update the paths if needed:
+
+```
+samples/
+  benign/
+  malignant/
+```
+
+Results will differ from those reported here.
 
 ## Limitations
 
 - The classifier only distinguishes benign from malignant tumors.
 - It does not detect whether an image contains a tumor.
 - It does not identify cancer subtype or stage.
-- The original visible, infrared, and thermal modalities could not be recovered after dataset preprocessing.
+- According to the dataset author, the original images included visible, infrared, and thermal modalities, which could not be recovered after the author's preprocessing.
