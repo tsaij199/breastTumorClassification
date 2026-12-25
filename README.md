@@ -6,7 +6,7 @@ A PyTorch project comparing a custom convolutional neural network with a pretrai
 
 Developed in Google Colab using PyTorch and an NVIDIA T4 GPU.
 
-**Final Report**: https://drive.google.com/file/d/1NmMds0EmEkhKrausCSMFRoCWPyg_JQ8s/view?usp=sharing
+**Final Report**: https://drive.google.com/file/d/19QJ1Hj0ZzQ1vBT-4-R567cPNVhCj5kG-/view?usp=sharing
 
 **Presentation Slides**: https://drive.google.com/file/d/1MrfH61t3k5hUzZXvgZ8_YTq2uvd1QSi1/view?usp=sharing
 
